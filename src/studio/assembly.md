@@ -41,6 +41,14 @@ In the row pane every field is editable: flags as toggles, long strings as text 
 To edit many rows at once, mark them with Ctrl+click, Shift+click or Shift+arrows: an edit to one
 marked row sets the same value on every marked row.
 
+### Find and replace in the texts
+
+**Find and replace in the game's texts** (Game data menu, or Ctrl+H in Game data) replaces a word
+or name in every message of the language files at once: a champion's name appears in hundreds of
+lines, tooltips and captions. Type what to find and what to put instead, choose **Match case**,
+**Whole words only** or **English only** if needed, and click **Preview** to see how the texts
+would read. **Replace all** then changes them; it is one undo step per language.
+
 ## Adding and removing rows
 
 - **New row** (Ctrl+Shift+Enter) appends an empty row shaped like the last one.
