@@ -29,6 +29,10 @@ const modsSidebar: DefaultTheme.SidebarItem[] = [
 				link: "/mods/publishing",
 			},
 			{
+				text: "The mod manifest",
+				link: "/mods/manifest",
+			},
+			{
 				text: "Mod deltas",
 				link: "/mods/deltas",
 			},
@@ -143,6 +147,10 @@ export const sidebar: DefaultTheme.SidebarMulti = {
 		{
 			text: "Introduction",
 			link: "/tempest/introduction",
+		},
+		{
+			text: "Login servers and server mods",
+			link: "/tempest/servers",
 		},
 		{
 			text: "Command line",

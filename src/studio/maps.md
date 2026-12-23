@@ -5,7 +5,7 @@ description: The Tempest Studio map view - a map and its sublevels in 3D, adding
 
 # Maps
 
-The map view (the map icon in the activity bar, or Ctrl+4) shows a map in 3D with everything it
+The map view (the map icon in the activity bar, or Ctrl+5) shows a map in 3D with everything it
 places: meshes, player starts, spawn points, bot and deployable factories, capture points, payload
 paths, jump pads, triggers, blocking and other volumes, lights, sounds, emitters and navigation
 points. You can add, move, rotate, scale and delete what it places and edit every property, shape

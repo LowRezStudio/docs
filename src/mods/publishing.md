@@ -57,6 +57,13 @@ Do not upload someone else's work as your own. If you believe a mod uses your co
 permission, report it to the moderation team with proof of ownership. We review the report and remove
 content that infringes copyright.
 
+### Mod format
+
+The repository only accepts mods in the [current format](/mods/manifest#mod-format): built with an
+up-to-date Tempest Studio, or packed or upgraded with an up-to-date `tempest` command. An outdated
+upload is refused with the reason. `tempest mod check` tells you before you upload, and
+`tempest mod upgrade` converts an older mod.
+
 ## With Tempest Studio
 
 If you made your changes in [Tempest Studio](/studio/introduction), build the mod there: the
@@ -68,7 +75,10 @@ below still apply).
 
 The launcher's **Mod Cooker** is the easiest way to get a signed package. Turn on **Mod developer**
 in the settings, open **Cook Mod** in the sidebar, drop your files (or an old v1 package) in, and
-cook. You get a signed `.tempest` file ready to upload.
+cook. You get a signed `.tempest` file.
+
+A mod that replaces whole game files this way is refused by the repository. Run it through
+`tempest mod upgrade`, or make it in Tempest Studio, so it ships [deltas](/mods/deltas) instead.
 
 ## With the command line
 
@@ -106,6 +116,9 @@ higher version. Packages can be up to 500 MB.
 
 To release a new version of an existing mod, use **New version** on its page. The compatibility and
 listing carry over from the current version, so you only write the changelog.
+
+To retire a mod, mark it as [deprecated](/mods/manifest#deprecation) and name its replacement:
+players can switch to it in one click.
 
 Packages with Lua scripts or DLLs are reviewed before they're listed. See
 [Trust and moderation](/mods/trust) for how that works.

@@ -13,9 +13,8 @@ This page covers the current launcher. The older one is archived under
 ### What is Tempest?
 
 Tempest is the community Paladins launcher. It downloads and launches any Paladins patch from 2016
-to 2026, keeps each patch as its own instance, installs mods from the mod repository, and hosts or
-joins 0.57 private servers. It also includes a
-download manager, process logs, and the `tempest` command line tool. It is a community project, not
+to 2026, keeps each patch as its own instance, installs mods from the mod repository, and signs in to
+community servers. It also includes a download manager, process logs, and the `tempest` command line tool. It is a community project, not
 affiliated with Hi-Rez Studios.
 
 ### What is an instance?
@@ -34,14 +33,18 @@ legacy pages are still there for the old console commands and manual launch argu
 
 Download the latest build from the
 [Tempest releases page](https://github.com/LowRezStudio/Tempest/releases): an installer on Windows,
-a `.dmg` on macOS, and an AppImage, `.deb` or `.rpm` on Linux. Run it and follow onboarding: choose a
-language and username, import any Paladins installs it finds, and optionally download a first patch.
+and an AppImage, `.deb` or `.rpm` on Linux. On a Mac with Apple silicon, use the
+`.dmg` of [1.6.9](https://github.com/LowRezStudio/Tempest/releases/tag/v1.6.9): newer versions have
+no macOS build for now.
+
+Run it and follow onboarding: choose a language and username, import any Paladins installs it finds,
+and optionally download a first patch.
 If you already have Paladins, onboarding can import it and skip the download.
 
 ### Which platforms are supported?
 
-The launcher ships for Windows, macOS and Linux. On macOS and Linux, Paladins runs through Wine; on
-Linux you can use Proton instead. Choose the runtime under **Settings → Wine**. Linux also supports
+The launcher runs on Windows, macOS and Linux; macOS stays on version 1.6.9 for now. On macOS and
+Linux, Paladins runs through Wine; on Linux you can use Proton instead. Choose the runtime under **Settings → Wine**. Linux also supports
 Gamescope and the Steam runtime.
 
 ### Do I need to own Paladins?
@@ -87,8 +90,23 @@ whose patch Tempest recognises.
 
 Tempest checks for updates on its own. On Windows, and on Linux installs that can update themselves
 (AppImage and `.deb`/`.rpm` packages with a supported package manager), it downloads and installs the
-update. On macOS, download the new version from the releases page. You can also check from
-**Settings → About → Check for Updates**.
+update. You can also check from **Settings → About → Check for Updates**.
+
+On Windows, versions 1.6.7 and 1.6.8 cannot find updates. Download the current installer from the
+releases page and run it once; updates work normally after that.
+
+### What is Fast startup?
+
+A setting that gets the 64-bit 8.1 client to the login screen sooner, by loading files ahead and
+skipping fixed waits. It is on by default, changes nothing in the game itself, and leaves other
+patches alone. If the game misbehaves, turn it off under **Settings → Launching → Fast startup**, or
+turn off single fixes there.
+
+### How do I play on a community server?
+
+Add its address under **Settings → Login servers**, sign in, and pick the server in the instance's
+settings. If the server needs mods, the launcher lists them when you press **Play** and installs them
+for you. See [Login servers and server mods](/tempest/servers).
 
 ### How do I remove a patch?
 
@@ -128,6 +146,25 @@ default. Turn that off with **Settings → General → Automatically install upd
 open, updates download and wait; Lua-only mods get an **Install and reload** button so they can be
 applied without restarting.
 
+Mods that your login server asks for stay at the version it needs.
+
+### Why does the launcher want to change my mods when I press Play?
+
+The login server chosen for the instance needs certain mods, or does not allow some of yours. The
+list shows what will change before anything happens. See
+[Mods a server needs](/tempest/servers#mods-a-server-needs).
+
+### What does "Deprecated" mean on a mod?
+
+Its author no longer recommends it. When there is a replacement, **Switch to…** installs it and
+removes the old mod. See [Deprecated mods](/mods/installing#deprecated-mods).
+
+### Can I use two mods that change the same thing?
+
+Yes, when they change different parts: the launcher combines them. When they really overlap, or one
+says it does not work with the other, you choose which one to keep. See
+[Mods that do not work together](/mods/installing#mods-that-do-not-work-together).
+
 ### Why can't I find a mod?
 
 **Discover** hides mods for other patches by default and only shows versions that list the instance's
@@ -137,8 +174,7 @@ are installed and enabled too.
 
 ### Windows Security blocked Tempest's mod files. What do I do?
 
-Tempest injects mod code into the game, and antivirus heuristics sometimes treat that injector as
-malware. The launcher detects Windows Security blocks and offers to add the needed exclusions; accept
+Tempest loads mod code into the game, and antivirus heuristics sometimes treat that as malware. The launcher detects Windows Security blocks and offers to add the needed exclusions; accept
 the administrator prompt. If you use another antivirus, add the same folders to its exclusion list.
 You can also launch without mod DLLs to play unmodded.
 
@@ -179,7 +215,7 @@ The limit applies to Reddit posts, not to uploads on the mod repository. Reddit 
 It depends on which part is failing:
 
 - **Launcher, downloads, setup or mod install:** open **Logs** in the sidebar. The tabs split the
-  output by source: **Launch**, **Lobby**, **Rigby** (downloads), **Rigby Queue**, **Mods** and
+  output by source: **Launch**, **Rigby** (downloads), **Rigby Queue**, **Mods** and
   **Setup**. The search box filters the visible lines, and **Copy All** copies what is currently
   shown.
 - **Game launch or crash:** open `Documents\My Games\Paladins\ChaosGame\Logs`. `Launch.log` is the

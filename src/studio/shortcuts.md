@@ -15,7 +15,11 @@ Studio, and the command palette (Ctrl+K) shows each command's shortcut.
 | Ctrl+K, Ctrl+Shift+P | Command palette                                                                  |
 | Ctrl+P               | Go to a package or an assembly table                                             |
 | Ctrl+Shift+O         | Go to an object of the open package, or filter the rows of the open table        |
-| Ctrl+F, Ctrl+Shift+F | Search every package                                                             |
+| Ctrl+Shift+F         | Search every package                                                             |
+| Ctrl+F               | Filter what is on screen                                                         |
+| Ctrl+N               | Create something new                                                             |
+| Ctrl+Shift+B         | Build the mod and install it                                                     |
+| Ctrl+,               | Settings                                                                         |
 | Ctrl+S               | Save (the project in a project, the current file into the game folder otherwise) |
 | Ctrl+Shift+S         | Export a copy of the current file                                                |
 | Ctrl+Alt+S           | Save as a workspace file                                                         |
@@ -23,6 +27,7 @@ Studio, and the command palette (Ctrl+K) shows each command's shortcut.
 | Ctrl+O               | Open a package file                                                              |
 | Ctrl+Shift+N         | New window                                                                       |
 | Ctrl+Z               | Undo (outside text fields)                                                       |
+| Ctrl+Shift+Z, Ctrl+Y | Redo                                                                             |
 | Alt+←, Alt+→         | Back, Forward (also the mouse side buttons)                                      |
 | F1, Shift+?          | Keyboard shortcuts                                                               |
 
@@ -30,8 +35,9 @@ Studio, and the command palette (Ctrl+K) shows each command's shortcut.
 
 | Shortcut                 | Action                                                        |
 | ------------------------ | ------------------------------------------------------------- |
-| Ctrl+1, Ctrl+2, Ctrl+3   | Packages, Assembly, Build the mod                             |
-| Ctrl+4                   | Maps                                                          |
+| Alt+1, Ctrl+Shift+H      | Start                                                         |
+| Ctrl+1, Ctrl+2, Ctrl+3   | Champs, Files, Data                                           |
+| Ctrl+4, Ctrl+5, Ctrl+6   | Sounds, Maps, Mod                                             |
 | Ctrl+T                   | Duplicate the tab                                             |
 | Ctrl+W                   | Close the tab                                                 |
 | Ctrl+Tab, Ctrl+Shift+Tab | Next, previous tab                                            |

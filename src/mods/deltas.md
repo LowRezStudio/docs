@@ -65,7 +65,8 @@ A delta carries as little as the change needs:
 
 Mods made this way need an up-to-date launcher; older ones refuse them with a message to update
 Tempest. Deltas with compressed movie or property changes are format version 3 and need launcher
-1.5.4 or newer.
+1.5.4 or newer. Deltas of a package whose compiled shaders changed (a level with new or changed
+materials, a material copied from another package) are version 4 and need launcher 1.6.3 or newer.
 
 ## Shared objects
 
@@ -151,6 +152,8 @@ code by the signing policy.
 
 ## Upgrading an existing mod
 
+`tempest mod check <mod>` tells whether a mod is [up to date](/mods/manifest#mod-format).
+
 A mod made before deltas existed, or with an older builder, can be rewritten so every game file it
 changes is a delta of today's format. Whole files become deltas and old deltas are made again;
 everything else (DLLs, Lua scripts, the readme, the icon, new files) is carried over unchanged.
@@ -199,9 +202,14 @@ so the game accepts modified script packages (Windows only for now).
 
 ## Conflicts
 
-Conflicts are checked per object, not per file. When two mods change the same object or row, the
-launcher shows the usual prompt: replace the other mod, or stack them. Stacked mods apply in install
-order, so the last one installed wins on the objects they share and both keep everything else.
+Conflicts are checked per object, not per file, and only for what really overlaps:
+
+- Two mods that change different properties of the same object install together.
+- Two mods that change different parts of the same UI movie, such as the in-game HUD, are merged.
+- When both change the same thing, the launcher asks: the new mod replaces the other one, or the
+  install is cancelled.
+
+Mods that were stacked with an older launcher keep working, and apply in install order.
 
 Each changed object in a delta remembers what the original looked like. If a mod changes an object
 that another mod changed first, the change is still applied and the CLI prints a `[deltas] note:`

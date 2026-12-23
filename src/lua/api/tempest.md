@@ -275,7 +275,7 @@ Documented on their own pages:
 - [`tempest.on_key`, `tempest.off_key`](/lua/api/console-and-input#key-bindings)
 - `tempest.dump_sdk(dir)`: writes Lua Language Server stubs for every game class and struct, one
   file per package, into `dir` (default `<mod>/types/sdk`). Returns the number of classes and
-  files. Takes a few seconds; see [Getting started](/lua/getting-started#_4-editor-completion).
+  files. Takes a few seconds; see [Getting started](/lua/getting-started#_6-editor-completion).
 
 ## Globals
 

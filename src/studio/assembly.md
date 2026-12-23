@@ -5,7 +5,7 @@ description: Editing Paladins' content database (assembly.dat) and language file
 
 # Assembly
 
-The **Assembly** view (Ctrl+2) edits the game's content database, `assembly.dat`, and the language
+The **Assembly** view (Ctrl+3) edits the game's content database, `assembly.dat`, and the language
 files `Localization/<LANG>/Lang_<LANG>.dat`. Champions, abilities (devices), cards and talents,
 items, skins, loot tables and their names and descriptions in every language all live there.
 

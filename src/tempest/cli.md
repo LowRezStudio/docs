@@ -10,13 +10,17 @@ The launcher bundles the Tempest CLI and makes it available in your terminal as 
 ## Installing the command
 
 - **Windows and Linux**: set up automatically the first time the launcher runs. If the command
-  is not found, reinstall it from **Settings → Advanced → Terminal command** and open a new
+  is not found, reinstall it from **Settings → Terminal command** and open a new
   terminal.
-- **macOS**: install it from **Settings → Advanced → Terminal command**. It may ask for
+- **macOS**: install it from **Settings → Terminal command**. It may ask for
   administrator permission to place the command in `/usr/local/bin`.
 
 The command points at the copy bundled with the launcher, so it stays up to date with the app
 and its `mod` commands always match what the launcher does.
+
+Without the launcher, download `Tempest-CLI-<version>-<os>-x64.zip` from the
+[Tempest releases](https://github.com/LowRezStudio/Tempest/releases) (Windows and Linux) and keep its
+files together.
 
 ## Commands
 
@@ -28,11 +32,18 @@ tempest mod enable/disable ...          toggle a mod
 tempest mod search <words>              search the repository
 tempest mod login / publish ...         publish to the repository
 tempest mod gen-key / sign / sign-text  package signing and key verification
-tempest mod upgrade <mod> --game <dir>   rewrite a mod with every game file as a delta
+tempest mod check <mod>                 tell whether a mod is in today's format
+tempest mod upgrade <mod> --game <dir>  rewrite a mod with every game file as a delta
+tempest mod verify <mod>                check a mod's signature
+tempest launch <game folder>            start the game with its mods
+tempest server strip / build-mods       prepare a dedicated-server folder, with mods
 tempest marshal ...                     token/assembly tooling used by instance setup
 ```
 
 Run `tempest --help` and `tempest mod --help` for the full reference.
+
+`tempest launch` takes `--no-dlls` to start without DLL mods and `--no-fast-startup` to start without
+the [startup fixes](/tempest/faq#what-is-fast-startup).
 
 ## Examples
 

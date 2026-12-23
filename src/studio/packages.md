@@ -5,7 +5,7 @@ description: Browsing Paladins UPK packages in Tempest Studio and editing their 
 
 # Packages
 
-The **Packages** view (Ctrl+1) has three panes:
+The **Files** view (Ctrl+2) has three panes:
 
 1. **Packages**: every package of the game folder. Filter by name, and narrow to **Content**,
    **Maps** or **Script** packages. A dot means the package has edits, **copy** marks one with an exported
@@ -72,6 +72,16 @@ it; editing a material changes its default.
 - **From a file…** imports a PNG or DDS as a new texture next to the material, made like the current
   one (same format and settings), and uses it.
 
+Copying a material from another package, or an object that uses one, brings its compiled shaders
+along, so any of the game's materials can be used in a mod. If you copied a material with a version
+before alpha.17, the game can draw it with its default look instead; bring the missing shaders with
+`upk shaders adopt <package> <package it came from> -o <out.upk>`.
+
+New materials with shaders of their own are not possible: the game ships no shader sources. As an
+experiment, `upk shaders stage <package> <material> tint <r> <g> <b> -o <out.upk>` (or `solid`) gives a
+material its own copy of its shaders with a changed colour. The previews show it, but it has not been
+confirmed in the running game.
+
 A material or instance is often shared by many meshes: editing it changes all of them. To change one
 mesh only, give it its own copy first (see Meshes).
 
@@ -83,7 +93,8 @@ wireframe, the skeleton and the grid, change the background, and **Fit** to fram
 - **Export** writes glTF (`.glb`, metres), FBX (centimetres, textures embedded, skeleton and skin)
   or OBJ. Exported skeletons point their bones along the limbs, so they look right in Blender.
 - **Replace…** takes glTF, GLB, FBX or OBJ for static and skeletal meshes. Keep the skeleton of the
-  original for skeletal meshes.
+  original for skeletal meshes. A mesh exported before alpha.16 as OBJ, or exported then and saved
+  again in another tool, comes in inside-out: flip its normals in that tool, or export it again.
 - **Materials** (under the viewer) lists the mesh's material slots. Click a material to open it and
   edit its textures and colours. **Change…** makes a slot use any material or instance of the game
   folder. **Make it this mesh's own** copies a shared instance next to the mesh and uses the copy,
@@ -131,10 +142,10 @@ Most of the game's voice lines and effects are Wwise media in `.pck` files next 
 Selecting an `AkEvent` or `AkBank` object shows what it plays: each media file can be played,
 exported (Ogg, WAV, wem), replaced (Ogg, WAV, wem) and edited with the same editor.
 
-The **Wwise audio** button in the activity bar browses every `.pck` of the game folder; selecting an
+The **Sounds** view (Ctrl+4) browses every `.pck` of the game folder; selecting an
 event filters the media it plays. Replacing or editing a media file is an edit of its `.pck` like
-any other: it stays unsaved (and in your project) until you save, and goes into the mod as the
-whole `.pck` (Wwise packages have no delta). **Discard** brings back the game's audio.
+any other: it stays unsaved (and in your project) until you save, and goes into the mod as a
+[delta](/mods/deltas) holding only the sounds you changed. **Discard** brings back the game's audio.
 
 ## Particles
 

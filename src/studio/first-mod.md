@@ -34,12 +34,12 @@ project saves itself a moment after you change something and shows **saved** whe
 
 ## 2. Find what to change
 
-Press **Ctrl+F** (Cmd+F on macOS) to search every package of the game. The first search reads every
+Press **Ctrl+Shift+F** (Cmd+Shift+F on macOS) to search every package of the game. The first search reads every
 package's table of contents, which takes a few seconds; later searches are instant. Type part of an
 object's path, for example `skinicon_kasumi`, and pick a result. The Studio opens the package and
 selects the object.
 
-You can also browse: the **Packages** view lists every package on the left, the selected package's
+You can also browse: the **Files** view (Ctrl+2) lists every package on the left, the selected package's
 objects in the middle as a tree, and the selected object on the right. **Ctrl+P** jumps to a package
 by name.
 
@@ -58,31 +58,32 @@ Other things you might change: a sound (**Replace…** with an Ogg or WAV file, 
 it), a mesh (glTF, FBX or OBJ), any property on the **Properties** tab, or rows of `assembly.dat` in
 the **Assembly** view. See [Packages](/studio/packages) and [Assembly](/studio/assembly).
 
-## 4. Build the mod
+## 4. Build it and try it
 
-Click **Build mod** in the header (or press **Ctrl+3**). The mod cooker shows:
+Click **Build mod** in the header (or press **Ctrl+6**). The mod view has three tabs:
 
-- **What goes in**: one line per game file you changed, with the number of objects or rows changed.
-  Click the count to see the list. The **…** menu on each line can show the changes, leave the file
-  out of the mod, ship it whole, or discard your edits to it.
-- **Details**: the name, version, author, icon and description, prefilled from the wizard.
-- **Build**: what is still missing, if anything, and the **Build** button.
+- **Files**: the game files you changed, with what changed in each. The **…** menu on a line can leave
+  the file out of the mod, ship it whole, or discard your edits to it.
+- **Details**: the name, version, author, icon and readme, prefilled from the wizard.
+- **Publish**: what the repository shows, for when the mod is ready for others.
 
-Mods that ship scripts or DLLs have to be signed. The first time, the cooker offers **Create key**,
-which makes your personal signing key; it is reused for every mod after that. A texture mod does not
-need it, but signing never hurts.
+The column on the right shows how the mod will look in the launcher, and what is still missing
+before you can build.
 
-Click **Build 1.0.0**. The mod is written to `builds/kasumi-icon-1.0.0.tempest`.
+Mods that ship scripts or DLLs have to be signed. **Create my signing key**, in the **Publish** tab,
+makes your personal key; it is reused for every mod after that. A texture mod does not need it, but
+signing never hurts.
 
-## 5. Try it
+Click **Build & install** (Ctrl+Shift+B). The Studio builds the mod and installs it into the game
+folder you are editing, through the launcher's own installer, so it behaves exactly like a mod
+installed from the repository.
 
-Click **Install to try it**. The cooker installs the mod into the game folder you are editing, through
-the launcher's own installer, so it behaves exactly like a mod installed from the repository. Start
-the game from the launcher and check the change. **Install elsewhere…** installs into another game
-folder.
+## 5. Play
 
-To change something, edit again, raise the version (`1.0.1`) and build again. The cooker asks before
-replacing a version you already built.
+Click **Play in Tempest Launcher**, start the game and check the change. **Install elsewhere…**, in the
+**⋯** menu, installs into another game folder, and **Remove from game** takes the mod out again.
+
+To change something, edit again and build again.
 
 ## 6. Come back later
 
@@ -92,6 +93,6 @@ details come back as you left them.
 
 ## 7. Publish
 
-When the mod is ready for others, open **Publish to mods.lowrezstudio.com** under the Build button,
-fill in the patches it works with and a summary, and publish. You need an account and an API key on
-the website first: see [Publishing mods](/mods/publishing).
+When the mod is ready for others, open the **Publish** tab. Write a summary and pick the patches it
+works with. Then build the smallest file with **⋯ → Build only…** and click **Publish…**. You need an
+account and an API key on the website first: see [Publishing mods](/mods/publishing).

@@ -30,7 +30,8 @@ current ones.
 Each Paladins patch you download is its own instance with its own set of mods. Every version of a
 mod in the repository lists the patches it works with, and the launcher only offers mods that
 match the instance you're browsing from. You can disable an installed mod without removing it, and
-the launcher tells you when a newer version is out.
+the launcher tells you when a newer version is out, or when the author replaced the mod with another
+one.
 
 ## Safety
 
@@ -42,9 +43,11 @@ hasn't vetted.
 ## Guides
 
 - [Installing mods](/mods/installing) from the launcher, the website or the command line.
+- [Login servers and server mods](/tempest/servers): servers that ask for mods when you join.
 - [Publishing mods](/mods/publishing): pack, sign and upload your own `.tempest` package.
 - [Trust and moderation](/mods/trust) explains the signer labels, the review queue and how to
   report a mod.
+- [The mod manifest](/mods/manifest): dependencies, mods for servers, deprecation and the mod format.
 - [Mod deltas](/mods/deltas): how several mods can edit the same game file.
 - [Tempest Studio](/studio/introduction), the editor for packages and the content database, which
   also builds and publishes mods.
