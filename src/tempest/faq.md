@@ -195,9 +195,16 @@ mod from **Discover** instead of changing its files by hand.
 
 ### Do mods change my game files?
 
-Yes, but only inside that instance. The launcher backs up each game file before a mod changes it,
-rebuilds patched files when the enabled mods change, and **Verify** can restore a clean copy. Other
-instances are untouched.
+Not with V3, which new instances use: the game's files stay as they are, and the game reads the modded
+ones when Tempest starts it. Instances on the older V2 loading do change them, but only inside that
+instance: the launcher backs up each file first, and **Verify** can restore a clean copy. See
+[How mods are loaded](/mods/installing#how-mods-are-loaded).
+
+### Why don't my mods load when I start the game from Steam?
+
+V3 mods only load when Tempest starts the game. Start it from Tempest, or use **Move back to V2 to play
+from Steam** under the instance's mod list. See
+[Playing from Steam](/mods/installing#playing-from-steam).
 
 ### Can I advertise my mod on Reddit?
 
@@ -221,8 +228,9 @@ It depends on which part is failing:
   home folder, so if that folder is empty, look for `ChaosGame\Logs` under the instance's home folder
   instead of `Paladins`.
 - **MCTS:** `<Paladins install>\Binaries\Logs`.
+- **Mods that change game files (V3):** `%TEMP%\tempest-modloader.log`.
 - **Lua mods:** `%TEMP%\tempest-scripting.log`, plus the console window next to the game. On Linux
-  and macOS that file is inside the game's Wine prefix.
+  and macOS these files are inside the game's Wine prefix.
 
 When asking for help, include the launcher version from **Settings → About**, the patch you were
 using, what you did just before the problem, and the matching log.

@@ -29,6 +29,10 @@ tempest mod list <game folder>          installed mods
 tempest mod install <game folder> x     install a .tempest file or repository id
 tempest mod remove <game folder> <name> remove a mod
 tempest mod enable/disable ...          toggle a mod
+tempest mod migrate <game folder>       load an instance's mods with V3 (--to v2 to go back)
+tempest mod reorder <game folder> a,b   set which mods take priority, highest first (V3)
+tempest mod v3-status <game folder>     tell whether an instance uses V2 or V3
+tempest mod store-prune                 delete stored V3 mods no instance uses
 tempest mod search <words>              search the repository
 tempest mod login / publish ...         publish to the repository
 tempest mod gen-key / sign / sign-text  package signing and key verification
@@ -42,7 +46,12 @@ tempest marshal ...                     token/assembly tooling used by instance 
 
 Run `tempest --help` and `tempest mod --help` for the full reference.
 
-`tempest launch` takes `--no-dlls` to start without DLL mods and `--no-fast-startup` to start without
+`tempest mod install` takes `--loader v2` or `--loader v3` to choose
+[how the mod is loaded](/mods/installing#how-mods-are-loaded), and `--priority above` or `--priority
+below` to keep both mods when they change the same thing (V3).
+
+`tempest launch` takes `--no-dlls` to start without DLL mods, which also leaves out V3 mods that change
+game files, and `--no-fast-startup` to start without
 the [startup fixes](/tempest/faq#what-is-fast-startup).
 
 ## Examples

@@ -43,10 +43,45 @@ for the current one.
 When a mod needs others, the launcher offers to install them with it. A mod in your list that lacks
 one shows **Needs…** or **Turn on…**: click it to install the missing mod or turn it on.
 
+## How mods are loaded
+
+Tempest can load mods in two ways. An instance uses one of them for all its mods.
+
+|                                | V3                                                       | V2 (legacy loading)                 |
+| ------------------------------ | -------------------------------------------------------- | ----------------------------------- |
+| The game's own files           | Stay as they are                                         | Are replaced, with a backup of each |
+| Mods load when you start from  | Tempest only                                             | Anywhere, such as Steam             |
+| Disk space                     | A mod is stored once, however many instances use it      | Every instance has its own copy     |
+| Two mods that change one thing | Both stay installed, and you choose which takes priority | The new mod replaces the other      |
+
+An instance without mods uses V3. One that already has V2 mods stays on V2 until you press **Migrate
+to V3** above its mod list. That puts the game's original files back and keeps your mods.
+
+Close the game before you switch.
+
+### Mod order
+
+With V3, mods higher in the list take priority where two of them change the same thing. Drag a mod, or
+use its arrows, to move it. The order cannot change while the game is running.
+
+### Playing from Steam
+
+V3 mods only load when Tempest starts the game. To start an instance from Steam with its mods, use
+**Move back to V2 to play from Steam** under the mod list. The launcher refuses, and changes nothing,
+when your mods need V3: two mods that change the same thing, or a mod with a JSON patch. You can
+migrate to V3 again later.
+
+### "Mods that change game files won't load"
+
+V3 needs Tempest's mod loader file. When it is missing, often because an antivirus removed it, the game
+starts without those mods and the launcher says so. Reinstall Tempest to get them back. The same
+happens when you start the game without mod DLLs.
+
 ## Mods that do not work together
 
 - **They change the same things.** Mods that change different parts of the same file combine on their
-  own. When they change the same object, the launcher asks whether to replace the installed mod.
+  own. When they change the same object, the launcher asks: with V3 which mod takes priority, with V2
+  whether to replace the installed mod.
 - **An author says so.** A mod can name [mods it does not work with](/mods/manifest#mods-it-does-not-work-with).
   The launcher asks which of the two to keep before you install or turn on the second.
 

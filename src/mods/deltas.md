@@ -188,7 +188,13 @@ someone else's mod.
 
 ## How the launcher applies them
 
-The game file is rebuilt as the original plus every enabled mod's delta, in install order. This
+How a rebuilt file gets into the game depends on [how the instance loads mods](/mods/installing#how-mods-are-loaded).
+
+With **V3**, the original plus every enabled mod's delta is built into a cache outside the game folder,
+and the game reads that copy when Tempest starts it. The game's own file is never touched. A mod higher
+in the list wins where two change the same thing.
+
+With **V2**, the game file itself is rebuilt as the original plus every enabled mod's delta, in install order. This
 happens after every install, removal, enable and disable, and at launch. The mod list shows
 **Patching game files** with a percentage while it works. When nothing changed since the last rebuild
 it costs one hash check per file.
@@ -200,14 +206,24 @@ that copy is used as the base and deltas from other mods are applied on top.
 The launcher also writes the hash of every rebuilt script package into the game when it starts it,
 so the game accepts modified script packages (Windows only for now).
 
+### Files that merge without a delta
+
+These combine too when several mods have the same one:
+
+| File                                     | How it merges                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------ |
+| Configuration files (`.ini`)             | Key by key, with Unreal's `+`, `-` and `!` prefixes                      |
+| Localization files (`.int`, `.fra`, …)   | Key by key. V3 only                                                      |
+| JSON patches (`deltas/<game path>.json`) | As a [JSON merge patch](https://www.rfc-editor.org/rfc/rfc7396). V3 only |
+
 ## Conflicts
 
 Conflicts are checked per object, not per file, and only for what really overlaps:
 
 - Two mods that change different properties of the same object install together.
 - Two mods that change different parts of the same UI movie, such as the in-game HUD, are merged.
-- When both change the same thing, the launcher asks: the new mod replaces the other one, or the
-  install is cancelled.
+- When both change the same thing, the launcher asks. With V3 both stay installed and you choose which
+  takes priority; with V2 the new mod replaces the other one, or the install is cancelled.
 
 Mods that were stacked with an older launcher keep working, and apply in install order.
 
@@ -222,5 +238,5 @@ line so you know the two mods overlap.
   reported with the file and the error.
 - **A delta touches objects you did not change**: the original the delta was compared with was not
   the game's. Restore the game folder (**Verify** the instance in the launcher) and build again.
-- **`[deltas] note:` lines at launch**: two enabled mods change the same objects. The last one
-  installed wins on those objects.
+- **`[deltas] note:` lines at launch**: two enabled mods change the same objects. The one higher in
+  the mod list wins on those objects with V3, the last one installed with V2.
