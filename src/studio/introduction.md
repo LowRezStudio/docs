@@ -15,9 +15,7 @@ Windows, macOS and Linux.
 Download the latest **Tempest Studio Native** build from the
 [Tempest releases](https://github.com/LowRezStudio/Tempest/releases): the
 `Tempest-Studio-Native-<version>-<os>-<arch>` zip for Windows or Linux. On a Mac with Apple
-silicon, take the `.dmg` of
-[1.0.0-alpha.21](https://github.com/LowRezStudio/Tempest/releases/tag/studio-native-v1.0.0-alpha.21):
-newer versions have no macOS build for now. Unzip it anywhere and run `tempest-studio` (the app on
+silicon, take the `.dmg`. Unzip it anywhere and run `tempest-studio` (the app on
 macOS); it needs no installer. The Studio is a separate app from the launcher, but it uses the same mod format and the same signing
 key. It is still an alpha: the Windows and Linux builds have had the least testing.
 

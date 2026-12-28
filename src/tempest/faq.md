@@ -33,9 +33,7 @@ legacy pages are still there for the old console commands and manual launch argu
 
 Download the latest build from the
 [Tempest releases page](https://github.com/LowRezStudio/Tempest/releases): an installer on Windows,
-and an AppImage, `.deb` or `.rpm` on Linux. On a Mac with Apple silicon, use the
-`.dmg` of [1.6.9](https://github.com/LowRezStudio/Tempest/releases/tag/v1.6.9): newer versions have
-no macOS build for now.
+an AppImage, `.deb` or `.rpm` on Linux, and a `.dmg` on a Mac with Apple silicon.
 
 Run it and follow onboarding: choose a language and username, import any Paladins installs it finds,
 and optionally download a first patch.
@@ -43,8 +41,7 @@ If you already have Paladins, onboarding can import it and skip the download.
 
 ### Which platforms are supported?
 
-The launcher runs on Windows, macOS and Linux; macOS stays on version 1.6.9 for now. On macOS and
-Linux, Paladins runs through Wine; on Linux you can use Proton instead. Choose the runtime under **Settings → Wine**. Linux also supports
+The launcher runs on Windows, macOS (Apple silicon) and Linux. On macOS and Linux, Paladins runs through Wine; on Linux you can use Proton instead. Choose the runtime under **Settings → Wine**. Linux also supports
 Gamescope and the Steam runtime.
 
 ### Do I need to own Paladins?

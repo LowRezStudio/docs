@@ -12,7 +12,7 @@ and play on community servers, keeping the game playable even without official s
 <DownloadButton
   href="https://github.com/LowRezStudio/Tempest/releases/latest"
   text="Download Tempest"
-  note="Windows and Linux builds. macOS stays on 1.6.9 for now."
+  note="Windows, Linux and macOS (Apple silicon) builds."
 />
 
 ![The Tempest launcher home screen: a patch card with Play, Find mods and Open instance buttons, above News, Changelog and Community panels](/tempest/screenshot-home.webp)

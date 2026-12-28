@@ -18,9 +18,9 @@ The launcher bundles the Tempest CLI and makes it available in your terminal as 
 The command points at the copy bundled with the launcher, so it stays up to date with the app
 and its `mod` commands always match what the launcher does.
 
-Without the launcher, download `Tempest-CLI-<version>-<os>-x64.zip` from the
-[Tempest releases](https://github.com/LowRezStudio/Tempest/releases) (Windows and Linux) and keep its
-files together.
+Without the launcher, download `Tempest-CLI-<version>-<os>-<arch>.zip` from the
+[Tempest releases](https://github.com/LowRezStudio/Tempest/releases) (Windows, Linux and macOS) and
+keep its files together.
 
 ## Commands
 
