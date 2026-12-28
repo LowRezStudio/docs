@@ -59,6 +59,9 @@ to V3** above its mod list. That puts the game's original files back and keeps y
 
 Close the game before you switch.
 
+V3 needs Tempest 1.8.0 or newer. Older launchers do not know V3 mods, so move back to V2 before you
+install one.
+
 ### Mod order
 
 With V3, mods higher in the list take priority where two of them change the same thing. Drag a mod, or
