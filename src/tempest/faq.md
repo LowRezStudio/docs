@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Answers to common Tempest launcher questions. Install and repair patches, import a Paladins install, use mods, join or host a 0.57 server, read logs, and understand how Tempest handles cheating.
+description: Answers to common Tempest launcher questions. Install and repair patches, import a Paladins install, use mods, play on a community server, read logs, and understand how Tempest handles cheating.
 ---
 
 # FAQ
